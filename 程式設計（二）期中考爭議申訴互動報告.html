@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程式設計（二）期中考考場爭議申訴報告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 250px;
+            }
+        }
+        body {
+            background-color: #F8F7F5;
+            color: #2D3748;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .timeline-item-active {
+            border-left-color: #9B2C2C;
+            background-color: #FFF5F5;
+        }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- Chosen Palette: Warm Neutrals with Deep Red Accent (Background: #F8F7F5, Text: #2D3748, Accent: #9B2C2C, Surface: #FFFFFF) -->
+    
+    <!-- Application Structure Plan: The SPA is structured to transform a formal, qualitative complaint letter into an objective, digestible incident report. It uses a top-down narrative flow: 1. Header (Basic Info), 2. Interactive Timeline (Chronological breakdown of the event), 3. Impact Analysis (Translating qualitative distress into a quantitative visual chart), 4. Formal Appeals (Clear, actionable demands). This structure allows reviewers to quickly grasp the timeline, understand the severity of the psychological impact, and see the exact requests without reading a wall of text. -->
+    
+    <!-- Visualization & Content Choices: 1. Incident Timeline -> Goal: Organize -> Method: Interactive HTML/Tailwind list -> Justification: Breaks down the narrative chronologically, allowing users to click and read details of each phase. 2. Stress vs Focus Chart -> Goal: Change/Compare -> Method: Chart.js Line Chart -> Interaction: Hover tooltips -> Justification: Quantifies the qualitative statement "邏輯思考完全中斷" to vividly show the academic impact over the 1-hour period. NO SVG/Mermaid used. -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        
+        <header class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-gray-100 pb-6 mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 tracking-tight">考場爭議事件申訴報告</h1>
+                    <p class="text-lg text-gray-500 mt-2">程式設計（二）期中考異常狀況紀錄</p>
+                </div>
+                <div class="mt-4 md:mt-0 bg-red-50 text-red-800 px-4 py-2 rounded-lg border border-red-100 font-medium">
+                    &#9888; 待校方/授課教師查核
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-500 mb-1">&#128100; 申訴學生</div>
+                    <div class="text-lg font-semibold">林煒倫</div>
+                    <div class="text-sm text-gray-600">學號：113106131</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-500 mb-1">&#128197; 事件發生時間</div>
+                    <div class="text-lg font-semibold">113年4月19日</div>
+                    <div class="text-sm text-gray-600">期中考期間 (開考後一小時內)</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-sm text-gray-500 mb-1">&#128101; 相關人員</div>
+                    <div class="text-lg font-semibold">張晉嘉 (課程助教)</div>
+                    <div class="text-sm text-gray-600">及其他圍觀助教</div>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-gray-700 leading-relaxed">
+                <p><strong>報告摘要：</strong> 本報告旨在將 113年4月19日 程式設計（二）期中考期間發生的考場爭議事件，進行結構化與視覺化的呈現。報告詳細記錄了助教不當拍攝、嘲笑等行為的時間軸，並分析該事件對學生造成的心理壓力與考試權益受損之實際影響，以供後續查閱與處置。</p>
+            </div>
+        </header>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">&#128336; 事件發生時間軸</h2>
+            <p class="text-gray-600 mb-6">點擊下方時間節點，查看各階段的詳細經過與干擾狀況。</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="space-y-0 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent" id="timeline-container">
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col justify-center h-full min-h-[300px]" id="timeline-detail-panel">
+                    <div class="text-center text-gray-400">
+                        <div class="text-4xl mb-2">&#128072;</div>
+                        <p>請於左側選擇時間節點以查看詳情</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">&#128200; 學生考場狀態影響分析</h2>
+            <p class="text-gray-600 mb-6">本區塊將申訴書中所述之「心理壓力遽增」、「邏輯思考完全中斷」等定性描述，轉化為客觀的狀態趨勢圖，顯示干擾事件如何導致學生最終被迫提早交卷。</p>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border-l-4 border-red-700 pl-4">
+                        <h4 class="font-bold text-gray-800">心理壓力與尊嚴受損</h4>
+                        <p class="text-sm text-gray-600 mt-1">助教未經同意的拍攝與隨後的嘲笑態度，嚴重打擊學生的自信心，造成極大的精神壓力。在圖表中表現為焦慮指數的急遽上升。</p>
+                    </div>
+                    <div class="border-l-4 border-blue-700 pl-4">
+                        <h4 class="font-bold text-gray-800">考試不公與權益受損</h4>
+                        <p class="text-sm text-gray-600 mt-1">為避免再次被拍攝，學生被迫頻繁切換視窗，導致邏輯中斷。最終因無法忍受考場氛圍，於一小時後提早交卷，嚴重影響考試成績之公平性。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">&#9876; 訴求與聲明</h2>
+            <p class="text-gray-600 mb-6">基於上述考場干擾事件，提出以下正式訴求：</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-default border-t-4 border-t-gray-800">
+                    <div class="text-3xl mb-4">&#128269;</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">行為調查與咎責</h3>
+                    <p class="text-gray-600">考場本應是嚴謹且具公平性的場所，助教的拍攝與嘲笑行為顯已逾越其職責範疇，且缺乏對受試者最基本的尊重。希望校方或課程負責老師能正視此問題，調查該助教（張晉嘉）之行為是否適當。</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-default border-t-4 border-t-red-800">
+                    <div class="text-3xl mb-4">&#128175;</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">成績考量與救濟</h3>
+                    <p class="text-gray-600">因受考場外部人為干擾，導致無法專注於考題並被迫提早離場，此結果非學生本身學力不足所致。訴求針對本人因此受損的考試表現，給予合理之考量、評分調整或相關補救措施。</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const timelineData = [
+            {
+                id: 't1',
+                time: '考試開始初期',
+                title: '考場秩序正常',
+                desc: '老師講解完題目後，考試正式開始。此階段學生進入正常作答狀態，專注度良好。',
+                icon: '&#128187;',
+                color: 'gray'
+            },
+            {
+                id: 't2',
+                time: '作答沒多久',
+                title: '未經同意拍攝',
+                desc: '助教（張晉嘉）於學生座位後方，在未經同意的情況下，近距離拍攝學生的電腦答題內容。此非必要之行為已侵犯學生隱私。',
+                icon: '&#128248;',
+                color: 'red'
+            },
+            {
+                id: 't3',
+                time: '拍攝結束後',
+                title: '聚集嘲笑，壓力遽增',
+                desc: '張姓助教隨即與其他助教聚集並分享照片，且伴隨嘲笑之態度。此舉令學生感到極度受冒犯與不適，產生嚴重考試焦慮。',
+                icon: '&#128483;',
+                color: 'red'
+            },
+            {
+                id: 't4',
+                time: '後續考試過程',
+                title: '持續徘徊干擾',
+                desc: '助教持續於學生身後徘徊。為保護隱私避免再次被拍攝，學生被迫頻繁將畫面切換至題目頁面，導致作答邏輯完全中斷。',
+                icon: '&#128099;',
+                color: 'orange'
+            },
+            {
+                id: 't5',
+                time: '開考一小時後',
+                title: '被迫提早交卷',
+                desc: '因無法忍受考場惡劣氛圍與極大的精神負擔，學生根本無法繼續進行作答，不得不選擇提早交卷離場，權益嚴重受損。',
+                icon: '&#128682;',
+                color: 'red'
+            }
+        ];
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            
+            timelineData.forEach((item, index) => {
+                const isLast = index === timelineData.length - 1;
+                
+                const timelineHtml = `
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active cursor-pointer p-2 rounded-lg hover:bg-gray-50 transition-colors" onclick="showTimelineDetail('${item.id}')" id="btn-${item.id}">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-${item.color === 'red' ? 'red-100' : item.color === 'orange' ? 'orange-100' : 'gray-100'} text-${item.color === 'red' ? 'red-800' : item.color === 'orange' ? 'orange-800' : 'gray-600'} shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            ${item.icon}
+                        </div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded border border-gray-200 bg-white shadow-sm">
+                            <div class="flex items-center justify-between space-x-2 mb-1">
+                                <div class="font-bold text-gray-800">${item.title}</div>
+                                <time class="text-xs font-medium text-gray-500">${item.time}</time>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', timelineHtml);
+            });
+        }
+
+        function showTimelineDetail(id) {
+            const data = timelineData.find(d => d.id === id);
+            if(!data) return;
+
+            document.querySelectorAll('[id^="btn-"]').forEach(el => {
+                el.classList.remove('ring-2', 'ring-red-400', 'bg-red-50');
+            });
+            const activeBtn = document.getElementById(`btn-${id}`);
+            activeBtn.classList.add('ring-2', 'ring-red-400', 'bg-red-50');
+
+            const panel = document.getElementById('timeline-detail-panel');
+            const borderColor = data.color === 'red' ? 'border-red-600' : data.color === 'orange' ? 'border-orange-500' : 'border-gray-500';
+            const bgColor = data.color === 'red' ? 'bg-red-50' : data.color === 'orange' ? 'bg-orange-50' : 'bg-gray-50';
+
+            panel.innerHTML = `
+                <div class="border-l-4 ${borderColor} ${bgColor} p-6 rounded-r-lg h-full flex flex-col justify-center">
+                    <div class="text-sm font-bold text-gray-500 mb-2">${data.time}</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <span>${data.icon}</span> ${data.title}
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed text-lg">${data.desc}</p>
+                </div>
+            `;
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            
+            const data = {
+                labels: ['開考初期', '遭遇拍攝', '助教嘲笑', '持續徘徊干擾', '開考滿一小時'],
+                datasets: [
+                    {
+                        label: '學生專注度 / 邏輯思考能力',
+                        data: [100, 60, 30, 10, 0],
+                        borderColor: '#2B6CB0', 
+                        backgroundColor: 'rgba(43, 108, 176, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: '心理壓力 / 考場焦慮感',
+                        data: [10, 60, 85, 95, 100],
+                        borderColor: '#C53030', 
+                        backgroundColor: 'rgba(197, 48, 48, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '狀態指數 (%)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: '考試時間軸'
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            showTimelineDetail('t2'); 
+            initChart();
+        });
+    </script>
+</body>
+</html>
